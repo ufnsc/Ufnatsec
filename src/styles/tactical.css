@@ -345,9 +345,14 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, var(--tac-accent) 45%, var(--tac-accent) 55%, transparent 100%);
+  /* The scanline is a narrow bar that slides via background-position, so it
+     always stays inside the element's own box. (Sliding it with translateX
+     pushed it past the right edge of the page and created sideways scroll.) */
+  background-image: linear-gradient(90deg, transparent, var(--tac-accent) 45%, var(--tac-accent) 55%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 35% 100%;
+  background-position: 0% 0;
   opacity: 0;
-  transform: translateX(-100%);
   pointer-events: none;
   z-index: 1;
   mix-blend-mode: screen;
@@ -392,14 +397,14 @@
 @keyframes tac-scanline {
   0% {
     opacity: 0.9;
-    transform: translateX(-100%);
+    background-position: 0% 0;
   }
   55% {
     opacity: 0.6;
   }
   100% {
     opacity: 0;
-    transform: translateX(100%);
+    background-position: 100% 0;
   }
 }
 
@@ -450,3 +455,16 @@
   color: var(--tac-text-faint);
 }
 
+/* ===== Never allow sideways scrolling / blank space on the right =====
+   Safety net: anything that still pokes past the viewport edge is clipped
+   instead of widening the page. `clip` (unlike `hidden`) does not create a
+   scroll container, so fixed/sticky elements keep working. */
+html {
+  overflow-x: hidden;
+}
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
