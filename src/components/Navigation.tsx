@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Get Involved', path: '/get-involved' },
+  { label: 'Calendar', path: '/calendar' },
   { label: 'Team', path: '/team' },
   { label: 'Sponsor Us', path: '/sponsor' },
   { label: 'Contact', path: '/contact' },
@@ -47,7 +48,7 @@ export function Navigation() {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center" style={{ gap: '2rem' }}>
+          <div className="tac-nav-desktop" style={{ gap: '2rem' }}>
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.path;
               return (
@@ -71,7 +72,7 @@ export function Navigation() {
             })}
           </div>
 
-          <div className="md:hidden">
+          <div className="tac-nav-toggle">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               style={{ color: 'var(--tac-text)' }}
@@ -83,7 +84,7 @@ export function Navigation() {
       </div>
 
       {mobileMenuOpen && (
-        <div style={{ backgroundColor: 'rgba(3, 5, 9, 0.97)', borderTop: '1px solid var(--tac-line)' }}>
+        <div className="tac-nav-mobile-panel" style={{ backgroundColor: 'rgba(3, 5, 9, 0.97)', borderTop: '1px solid var(--tac-line)' }}>
           <div className="px-4 pt-2 pb-4 space-y-2">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.path;

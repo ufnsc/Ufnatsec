@@ -468,3 +468,570 @@ html {
     overflow-x: clip;
   }
 }
+
+/* ===== Navigation: menu icon below 1024px =====
+   Seven tabs need roughly 980px of width, so the desktop tab row now starts
+   at 1024px instead of 768px (tablets get the menu icon). */
+
+.tac-nav-desktop {
+  display: none;
+  align-items: center;
+}
+
+.tac-nav-toggle {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .tac-nav-desktop {
+    display: flex;
+  }
+  .tac-nav-toggle,
+  .tac-nav-mobile-panel {
+    display: none;
+  }
+}
+
+/* ===== Calendar page ===== */
+
+.tac-cal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.tac-cal-header-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+}
+
+.tac-cal-header-end {
+  justify-content: flex-end;
+}
+
+.tac-cal-year-inline {
+  margin-left: 12px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--tac-accent);
+}
+
+.tac-cal-year-print {
+  display: none;
+}
+
+.tac-cal-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--tac-accent);
+}
+
+.tac-cal-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--tac-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tac-accent);
+  font-family: var(--tac-font-mono);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.tac-cal-btn:hover:not(:disabled) {
+  border-color: var(--tac-accent);
+  background: var(--tac-accent-dim);
+}
+
+.tac-cal-btn:focus-visible {
+  outline: 2px solid var(--tac-accent);
+  outline-offset: 2px;
+}
+
+.tac-cal-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tac-cal-frame {
+  background: var(--tac-line);
+  padding: 1px;
+}
+
+.tac-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.tac-cal-weekday {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tac-navy-alt);
+  font-family: var(--tac-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tac-accent);
+}
+
+.tac-cal-wd-short {
+  display: none;
+}
+
+.tac-cal-cell {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 124px;
+  padding: 10px;
+  background: var(--tac-navy);
+}
+
+.tac-cal-cell.is-outside {
+  background: #08111f;
+}
+
+.tac-cal-num {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tac-line-strong);
+  font-family: var(--tac-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.tac-cal-cell.is-outside .tac-cal-num {
+  color: #7b8696;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.tac-cal-num.is-today {
+  border-color: var(--tac-accent);
+  background: var(--tac-accent-dim);
+}
+
+.tac-cal-events {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tac-cal-event {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 6px;
+  overflow: hidden;
+  border: 0;
+  border-left: 2px solid var(--tac-accent);
+  border-radius: 0;
+  background: var(--tac-accent-dim);
+  font-family: var(--tac-font-mono);
+  font-size: 0.7rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-align: left;
+  color: var(--tac-text);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.tac-cal-event:hover,
+.tac-cal-event.is-open {
+  background: rgba(250, 70, 22, 0.24);
+}
+
+.tac-cal-event:focus-visible {
+  outline: 2px solid var(--tac-accent);
+  outline-offset: 1px;
+}
+
+.tac-cal-event-title,
+.tac-cal-event-time {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tac-cal-event-time {
+  color: var(--tac-text-dim);
+}
+
+/* Expanded box: full title, full time, location. */
+.tac-cal-event.is-open .tac-cal-event-title {
+  white-space: normal;
+  overflow: visible;
+  font-weight: 600;
+}
+
+.tac-cal-event-details {
+  display: block;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--tac-line);
+}
+
+.tac-cal-event-row {
+  display: block;
+  margin-top: 4px;
+  color: var(--tac-text);
+  overflow-wrap: anywhere;
+}
+
+.tac-cal-event-label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tac-text-dim);
+}
+
+/* Phone: selected-event panel below the grid (hidden on larger screens). */
+.tac-cal-detail {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--tac-line);
+  border-left: 2px solid var(--tac-accent);
+  background: var(--tac-navy-alt);
+  font-family: var(--tac-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--tac-text);
+}
+
+.tac-cal-detail-title {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tac-accent);
+}
+
+/* Print-only brand header (logo + club name). */
+.tac-cal-print-brand {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .tac-cal-wd-full {
+    display: none;
+  }
+  .tac-cal-wd-short {
+    display: inline;
+  }
+  .tac-cal-cell {
+    min-height: 76px;
+  }
+  .tac-cal-event-time,
+  .tac-cal-event-details {
+    display: none;
+  }
+  .tac-cal-detail {
+    display: block;
+  }
+}
+
+/* Print: just the calendar, dark text on white, landscape. */
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+  nav,
+  footer,
+  .tac-cal-noprint {
+    display: none !important;
+  }
+  .tac-cal-section,
+  .tac-cal-section * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .tac-cal-section {
+    background-image: none !important;
+    padding: 0 !important;
+  }
+  .tac-cal-year-print {
+    display: inline;
+  }
+  .tac-cal-frame {
+    padding: 0;
+  }
+  .tac-cal-frame::before,
+  .tac-cal-frame::after {
+    display: none;
+  }
+  .tac-cal-grid {
+    gap: 0;
+  }
+  .tac-cal-cell,
+  .tac-cal-weekday {
+    border: 1px solid #999;
+  }
+  .tac-cal-num {
+    border-color: #666 !important;
+  }
+  .tac-cal-event {
+    border-left-color: #000 !important;
+  }
+  .tac-reveal.is-armed .tac-reveal-body {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .tac-reveal.is-armed::before {
+    display: none !important;
+  }
+
+  /* Fit on one page: drop the site's full-height wrapper and top padding,
+     hide the page heading, and use compact fixed-size cells (a 6-row month
+     is about 160mm tall; a landscape page has 185mm or more to use). */
+  html,
+  body,
+  #root,
+  #root > div {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .tac-cal-section {
+    margin-top: -4rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tac-cal-header {
+    justify-content: center;
+    margin-bottom: 6mm;
+  }
+  .tac-cal-title {
+    font-size: 1.75rem;
+  }
+  .tac-cal-weekday {
+    height: 8mm;
+  }
+  .tac-cal-cell {
+    min-height: 21mm;
+    padding: 6px;
+  }
+  .tac-cal-print-brand {
+    display: flex !important;
+    align-items: center;
+    gap: 4mm;
+    margin-bottom: 5mm;
+  }
+  .tac-cal-print-brand img {
+    width: 12mm;
+    height: 12mm;
+    object-fit: contain;
+  }
+  .tac-cal-print-name {
+    font-family: var(--tac-font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .tac-cal-print-sub {
+    margin-top: 1mm;
+    font-family: var(--tac-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .tac-cal-event {
+    border: 0;
+    border-left: 2px solid #000;
+  }
+  .tac-cal-num {
+    top: 6px;
+    right: 6px;
+  }
+  .tac-cal-events {
+    margin-top: 30px;
+  }
+}
+
+/* ---------- calendar download popup ---------- */
+.tac-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 13, 26, 0.82);
+}
+
+.tac-dialog {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.25rem;
+  background: var(--tac-navy-alt);
+  border: 1px solid var(--tac-line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tac-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.tac-dialog-title {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  color: var(--tac-text);
+}
+
+.tac-dialog-close {
+  width: 36px;
+  height: 36px;
+  font-size: 0.9rem;
+}
+
+.tac-dialog-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border: 1px solid var(--tac-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tac-text);
+  font-family: var(--tac-font-sans);
+  cursor: pointer;
+}
+
+button.tac-dialog-option:hover:not(:disabled) {
+  border-color: var(--tac-accent);
+  background: var(--tac-accent-dim);
+}
+
+button.tac-dialog-option:focus-visible,
+.tac-dialog-link:focus-visible {
+  outline: 2px solid var(--tac-accent);
+  outline-offset: 2px;
+}
+
+button.tac-dialog-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tac-dialog-subscribe {
+  cursor: default;
+}
+
+.tac-dialog-option-title {
+  font-family: var(--tac-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tac-accent);
+}
+
+.tac-dialog-option-text {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--tac-text-dim);
+}
+
+.tac-dialog-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.tac-dialog-link {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--tac-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tac-text);
+  font-family: var(--tac-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tac-dialog-link:hover {
+  border-color: var(--tac-accent);
+  background: var(--tac-accent-dim);
+}
+
+@media print {
+  .tac-dialog-overlay { display: none !important; }
+}
+
+.tac-dialog-list {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  list-style: square;
+  color: var(--tac-text-dim);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.tac-dialog-list li + li {
+  margin-top: 0.35rem;
+}
+
+.tac-dialog-list li::marker {
+  color: var(--tac-accent);
+}
+
+.tac-dialog-link.is-primary {
+  background: var(--tac-accent);
+  border-color: var(--tac-accent);
+  color: var(--tac-navy);
+  font-weight: 600;
+}
+
+.tac-dialog-link.is-primary:hover {
+  background: var(--tac-accent);
+  filter: brightness(1.1);
+}
