@@ -1,10 +1,29 @@
 
-  import { defineConfig } from 'vite';
+  import { defineConfig, type Plugin } from 'vite';
   import react from '@vitejs/plugin-react-swc';
   import path from 'path';
+import { buildIcs, FEED_FILENAME, upcomingEvents } from './src/lib/ics';
+import { events } from './src/data/events';
+
+// Publishes every upcoming event as a subscribable calendar feed at /ufnsc-events.ics.
+// It is rebuilt on each deploy, so subscribers get new events automatically.
+function calendarFeed(): Plugin {
+  return {
+    name: 'ufnsc-calendar-feed',
+    configureServer(server) {
+      server.middlewares.use(`/${FEED_FILENAME}`, (_req, res) => {
+        res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
+        res.end(buildIcs(upcomingEvents(events)));
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: FEED_FILENAME, source: buildIcs(upcomingEvents(events)) });
+    },
+  };
+}
 
   export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), calendarFeed()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {

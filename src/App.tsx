@@ -4,6 +4,7 @@ import { Navigation } from './components/Navigation';
 import { Home } from './components/Home';
 import { About } from './components/About';
 import { GetInvolved } from './components/GetInvolved';
+import { Calendar } from './components/Calendar';
 import { Team } from './components/Team';
 import { Sponsor } from './components/Sponsor';
 import { Contact } from './components/Contact';
@@ -45,6 +46,7 @@ function AppRoutes() {
         }
       />
       <Route path="/get-involved" element={<div className="pt-16"><GetInvolved /></div>} />
+      <Route path="/calendar" element={<div className="pt-16"><Calendar /></div>} />
       <Route path="/team" element={<div className="pt-16"><Team /></div>} />
       <Route path="/sponsor" element={<div className="pt-16"><Sponsor /></div>} />
       <Route path="/contact" element={<div className="pt-16"><Contact /></div>} />
