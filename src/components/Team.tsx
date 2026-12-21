@@ -7,66 +7,113 @@ import rishiImg from '../../images/rishi.png';
 import greciaImg from '../../images/grecia.jpeg';
 import landonImg from '../../images/landon.jpg';
 import ethanImg from '../../images/headshot tie.png';
+import abigailImg from '../../images/abigail.jpg';
+import ariellaImg from '../../images/ariella.JPG';
+// import sophiaImg from '../../images/sophia.<file_type>';
+// import eileenImg from '../../images/eileen.<file_type>';
+// import darpanImg from '../../images/darpan.<file_type>';
+// import landoncImg from '../../images/landonc.<file_type>';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Reveal } from './motion/Reveal';
 
+// Template:
+// import <name>Img from '../../images/<name>.<file_type>';
+//   {
+//     name: 'string',
+//     title: 'string',
+//     bio: 'string',
+//     interests: 'string',
+//     image: string,
+//   },
+
 const officers = [
-  {
-    name: 'Paige Anderson',
-    title: 'Co-President',
-    bio: 'Graduate Student, Nuclear Engineering',
-    interests: 'Enjoys doing research in defense.',
-    image: paigeImg,
-  },
-  {
-    name: 'Joseph Starr',
-    title: 'Co-President',
-    bio: 'Senior, Electrical Engineering',
-    interests: 'Interested in defense work and enjoys tinkering with Arduinos.',
-    image: josephImg,
-  },
+  // {
+  //   name: 'Paige Anderson',
+  //   title: 'Co-President',
+  //   bio: 'Graduate Student, Nuclear Engineering',
+  //   interests: 'Enjoys doing research in defense.',
+  //   image: paigeImg,
+  // },
+  // {
+  //   name: 'Joseph Starr',
+  //   title: 'Co-President',
+  //   bio: 'Senior, Electrical Engineering',
+  //   interests: 'Interested in defense work and enjoys tinkering with Arduinos.',
+  //   image: josephImg,
+  // },
   {
     name: 'Eli Ergas',
-    title: 'Vice President',
-    bio: 'Sophomore, Electrical Engineering',
-    interests: 'Enjoys playing football and aspires to become an electrical engineer.',
+    title: 'President',
+    bio: 'Sophomore, Statistics',
+    interests: 'Aspires to build an engaged community of students passionate about national security.',
     image: eliImg,
   },
   {
     name: 'Larissa Yaksic',
-    title: '',
+    title: 'Vice President',
     bio: 'Junior, Electrical Engineering',
-    interests: 'Passionate about teaching others national security awareness.',
+    interests: 'Dream is to work in National Security to guarantee safety of others.',
     image: larissaImg,
   },
   {
-    name: 'Rishi Jadala',
-    title: '',
-    bio: 'Sophomore, Electrical Engineering',
-    interests: 'Loves soccer and is currently doing EE research.',
-    image: rishiImg,
-  },
-  {
     name: 'Grecia Perez',
-    title: '',
-    bio: 'Sophomore, Computer Science',
+    title: 'Competition and Community Chair',
+    bio: 'Junior, Computer Science',
     interests: 'Has a passion for national security.',
     image: greciaImg,
   },
   {
     name: 'Landon Amaba',
-    title: '',
+    title: 'Conference Chair',
     bio: 'Senior, Electrical Engineering',
     interests: 'Passionate about public speaking and enjoys giving presentations.',
     image: landonImg,
   },
   {
-    name: 'Ethan Ahmed',
-    title: '',
-    bio: 'Junior, Computer Science',
-    interests: 'Enjoys coding and is interested in national security work.',
-    image: ethanImg,
+    name: 'Abigail Alperovich',
+    title: 'Social Media Manager',
+    bio: 'Freshman, Psychology (BA) & Criminology',
+    interests: 'Fascinated by criminal behavior and enjoys running the club’s social media.',
+    image: abigailImg,
   },
+  {
+    name: 'Ariella Efraim',
+    title: 'Webmaster',
+    bio: 'Junior, Computer Science',
+    interests: 'Passionate about coding, web development, and learning new technologies.',
+    image: ariellaImg,
+    imagePosition: 'center top',
+    imageZoom: 0.88, // below 1 zooms out; the photo's own background colour fills the gap
+    imageBackground: '#e9edee', // matches the photo's own background
+  },
+  // {
+  //   name: 'Sophia',
+  //   title: 'Advisory & Alumni Engagement Chair',
+  //   bio: 'string',
+  //   interests: 'string',
+  //   image: sophiaImg,
+  // },
+  // {
+  //   name: 'Eileen',
+  //   title: 'Speaker Events Chair',
+  //   bio: 'string',
+  //   interests: 'string',
+  //   image: eileenImg,
+  // },
+  // {
+  //   name: 'Darpan',
+  //   title: 'Professional Development Chair',
+  //   bio: 'string',
+  //   interests: 'string',
+  //   image: darpanImg,
+  // },
+  // {
+  //   name: 'Landon Coe',
+  //   title: 'Treasurer',
+  //   bio: 'string',
+  //   interests: 'string',
+  //   image: landoncImg,
+  // },
 ];
 
 export function Team() {
@@ -91,7 +138,7 @@ export function Team() {
           </Reveal>
           <Reveal delay={80}>
             <p className="tac-sans" style={{ color: 'var(--tac-text-dim)', fontSize: '1.1rem', maxWidth: '40rem' }}>
-              Meet the dedicated team driving UF NatSec's mission forward.
+              Meet the dedicated team driving UF NSC's mission forward.
             </p>
           </Reveal>
         </div>
@@ -128,12 +175,17 @@ export function Team() {
               >
                 <div
                   className="w-32 h-32 mx-auto mb-4 overflow-hidden"
-                  style={{ border: '1px solid var(--tac-line)', backgroundColor: 'var(--tac-black)', borderRadius: '50%' }}
+                  style={{ border: '1px solid var(--tac-line)', backgroundColor: officer.imageBackground ?? 'var(--tac-black)', backgroundClip: 'padding-box', borderRadius: '50%' }}
                 >
                   <ImageWithFallback
                     src={officer.image}
                     alt={officer.name}
                     className="w-full h-full object-cover"
+                    style={
+                      officer.imageZoom
+                        ? { display: 'block', width: `${officer.imageZoom * 100}%`, height: 'auto', margin: '0 auto' }
+                        : { objectPosition: officer.imagePosition }
+                    }
                   />
                 </div>
                 <h3 className="font-mono mb-1" style={{ color: 'var(--tac-text)' }}>{officer.name}</h3>
