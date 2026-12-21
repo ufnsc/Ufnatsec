@@ -49,7 +49,7 @@ function AppRoutes() {
       <Route path="/calendar" element={<div className="pt-16"><Calendar /></div>} />
       <Route path="/team" element={<div className="pt-16"><Team /></div>} />
       <Route path="/sponsor" element={<div className="pt-16"><Sponsor /></div>} />
-      <Route path="/contact" element={<div className="pt-16"><Contact /></div>} />
+      <Route path="/contact" element={<div className="pt-16 flex flex-col flex-1"><Contact /></div>} />
     </Routes>
   );
 }
@@ -57,7 +57,7 @@ function AppRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#050d1a]">
+      <div className="min-h-screen flex flex-col bg-[#050d1a]">
         <Navigation />
         <ScrollToTop />
         <AppRoutes />

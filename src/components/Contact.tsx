@@ -1,15 +1,16 @@
-import { Mail, Linkedin, Phone } from 'lucide-react';
+import { Mail, Linkedin } from 'lucide-react';
 import { Reveal } from './motion/Reveal';
+import { CLUB_EMAIL, CLUB_EMAIL_COMPOSE_URL } from '../lib/contact';
 
 const channels = [
-  { icon: Mail, label: 'Email', value: 'anderson.paige@ufl.edu', href: 'mailto:anderson.paige@ufl.edu' },
+  { icon: Mail, label: 'Email', value: CLUB_EMAIL, href: CLUB_EMAIL_COMPOSE_URL, external: true },
   { icon: Linkedin, label: 'LinkedIn', value: 'linkedin.com/company/ufnsc', href: 'https://linkedin.com/company/ufnsc', external: true },
-  { icon: Phone, label: 'Phone', value: '(614) 832-6794', href: 'tel:+16148326794' },
+  // { icon: Phone, label: 'Phone', value: '(614) 832-6794', href: 'tel:+16148326794' },
 ];
 
 export function Contact() {
   return (
-    <section style={{ backgroundColor: 'var(--tac-navy-alt)' }} className="py-12 md:py-20 tac-grid-bg">
+    <section style={{ backgroundColor: 'var(--tac-navy-alt)' }} className="flex-1 py-12 md:py-20 tac-grid-bg">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <Reveal>
