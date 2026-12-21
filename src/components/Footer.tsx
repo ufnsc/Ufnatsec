@@ -1,6 +1,7 @@
 import { Linkedin, Instagram, Mail } from 'lucide-react';
 import { FaSlack } from 'react-icons/fa';
 import { Reveal } from './motion/Reveal';
+import { CLUB_EMAIL_COMPOSE_URL } from '../lib/contact';
 
 export function Footer() {
   return (
@@ -48,7 +49,13 @@ export function Footer() {
             >
               <Instagram size={18} />
             </a>
-            <a href="mailto:anderson.paige@ufl.edu" className="tac-icon-btn" aria-label="Email">
+            <a
+              href={CLUB_EMAIL_COMPOSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tac-icon-btn"
+              aria-label="Email"
+            >
               <Mail size={18} />
             </a>
           </div>
