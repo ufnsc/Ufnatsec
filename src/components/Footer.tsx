@@ -64,7 +64,17 @@ export function Footer() {
         <div className="tac-divider-soft" style={{ marginTop: '2rem', marginBottom: '1.25rem' }} />
 
         <p className="tac-classification text-center md:text-left">
-          UNCLASSIFIED // FOR PUBLIC RELEASE
+          {/* Drawn as a shape so it is exactly as tall as the capital letters that follow it. */}
+          <svg
+            viewBox="0 0 20 20"
+            role="img"
+            aria-label="Copyright"
+            style={{ display: 'inline-block', height: '0.73em', width: '0.73em', marginRight: '0.6em', verticalAlign: 'baseline' }}
+          >
+            <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M13 7.5A4 4 0 1 0 13 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+          {new Date().getFullYear()} UF National Security Club
         </p>
       </div>
     </footer>
