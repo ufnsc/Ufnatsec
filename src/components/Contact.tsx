@@ -10,8 +10,8 @@ const channels = [
 
 export function Contact() {
   return (
-    <section style={{ backgroundColor: 'var(--tac-navy-alt)' }} className="flex-1 py-12 md:py-20 tac-grid-bg">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section style={{ backgroundColor: 'var(--tac-navy-alt)' }} className="flex-1 flex flex-col py-12 md:py-20 tac-grid-bg">
+      <div className="flex-1 flex flex-col w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <Reveal>
             <div className="tac-eyebrow mb-4">
@@ -28,6 +28,8 @@ export function Contact() {
           </Reveal>
         </div>
 
+        {/* Centers the card in the space below the heading on tall screens. */}
+        <div className="flex-1 flex flex-col justify-center">
         <Reveal variant="fade">
           <div className="max-w-2xl mx-auto tac-card" style={{ padding: '2rem' }}>
             <div className="tac-tag mb-6">Get in Touch</div>
@@ -60,6 +62,7 @@ export function Contact() {
             </div>
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );
