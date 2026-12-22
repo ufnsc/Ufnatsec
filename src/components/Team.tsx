@@ -10,9 +10,9 @@ import ethanImg from '../../images/headshot tie.png';
 import abigailImg from '../../images/abigail.jpg';
 import ariellaImg from '../../images/ariella.JPG';
 // import sophiaImg from '../../images/sophia.<file_type>';
-// import eileenImg from '../../images/eileen.<file_type>';
+import eileenImg from '../../images/eileen.jpeg';
 // import darpanImg from '../../images/darpan.<file_type>';
-// import landoncImg from '../../images/landonc.<file_type>';
+import landoncImg from '../../images/landonc.jpeg';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Reveal } from './motion/Reveal';
 
@@ -56,6 +56,13 @@ const officers = [
     image: larissaImg,
   },
   {
+    name: 'Landon Coe',
+    title: 'Treasurer',
+    bio: 'Freshman, Computer Science & Math',
+    interests: '"Enjoys reading and brings valuable experience in banking.',
+    image: landoncImg,
+  },
+  {
     name: 'Grecia Perez',
     title: 'Competition and Community Chair',
     bio: 'Junior, Computer Science',
@@ -86,6 +93,13 @@ const officers = [
     imageZoom: 0.88, // below 1 zooms out; the photo's own background colour fills the gap
     imageBackground: '#e9edee', // matches the photo's own background
   },
+  {
+    name: 'Eileen Serton',
+    title: 'Speaker Events Chair',
+    bio: 'Freshman, Politics, Philosophy, Economics, and Law',
+    interests: 'Interested in the interdisciplinary nature of national security and learning from experts across many fields.',
+    image: eileenImg,
+  },
   // {
   //   name: 'Sophia',
   //   title: 'Advisory & Alumni Engagement Chair',
@@ -94,25 +108,11 @@ const officers = [
   //   image: sophiaImg,
   // },
   // {
-  //   name: 'Eileen',
-  //   title: 'Speaker Events Chair',
-  //   bio: 'string',
-  //   interests: 'string',
-  //   image: eileenImg,
-  // },
-  // {
   //   name: 'Darpan',
   //   title: 'Professional Development Chair',
   //   bio: 'string',
   //   interests: 'string',
   //   image: darpanImg,
-  // },
-  // {
-  //   name: 'Landon Coe',
-  //   title: 'Treasurer',
-  //   bio: 'string',
-  //   interests: 'string',
-  //   image: landoncImg,
   // },
 ];
 
@@ -149,7 +149,7 @@ export function Team() {
             const hasInterests = Boolean(officer.interests);
 
             return (
-              <Reveal key={index} variant="fade" delay={Math.min(index * 60, 300)}>
+              <Reveal key={index} variant="fade" delay={(index % 3) * 60} threshold={0.05} rootMargin="0px 0px 8% 0px">
               <div
                 onMouseEnter={() => hasInterests && setHoveredIndex(index)}
                 onMouseLeave={() => hasInterests && setHoveredIndex((current) => (current === index ? null : current))}

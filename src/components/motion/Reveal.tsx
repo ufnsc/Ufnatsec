@@ -13,10 +13,17 @@ interface RevealProps {
    * "fade": quiet fade+rise only, no scanline (denser blocks of content).
    */
   variant?: 'scan' | 'line' | 'fade';
+  /** How much of the element must be visible before it reveals (0-1). Default 0.2. */
+  threshold?: number;
+  /** Shifts when the reveal fires; a positive bottom value fires before the element scrolls fully into view. */
+  rootMargin?: string;
 }
 
-export function Reveal({ children, className = '', style, delay = 0, variant = 'scan' }: RevealProps) {
-  const { ref, armed, revealed } = useReveal<HTMLDivElement>();
+export function Reveal({ children, className = '', style, delay = 0, variant = 'scan', threshold, rootMargin }: RevealProps) {
+  const { ref, armed, revealed } = useReveal<HTMLDivElement>({
+    ...(threshold !== undefined ? { threshold } : {}),
+    ...(rootMargin !== undefined ? { rootMargin } : {}),
+  });
 
   const classes = [
     'tac-reveal',
