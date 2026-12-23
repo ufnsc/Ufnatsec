@@ -7,7 +7,7 @@ import rishiImg from '../../images/rishi.png';
 import greciaImg from '../../images/grecia.jpeg';
 import landonImg from '../../images/landon.jpg';
 import ethanImg from '../../images/headshot tie.png';
-import abigailImg from '../../images/abigail.jpg';
+import abigailImg from '../../images/abigail.png';
 import ariellaImg from '../../images/ariella.JPG';
 // import sophiaImg from '../../images/sophia.<file_type>';
 import eileenImg from '../../images/eileen.jpeg';
