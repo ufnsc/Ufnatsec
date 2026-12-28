@@ -4,7 +4,7 @@ import josephImg from '../../images/joseph.png';
 import eliImg from '../../images/eli.png';
 import larissaImg from '../../images/larissa2.jpg';
 import rishiImg from '../../images/rishi.png';
-import greciaImg from '../../images/grecia.jpeg';
+import greciaImg from '../../images/grecia.png';
 import landonImg from '../../images/landon.jpg';
 import ethanImg from '../../images/headshot tie.png';
 import abigailImg from '../../images/abigail.png';
@@ -66,7 +66,7 @@ const officers = [
     name: 'Grecia Perez',
     title: 'Competition and Community Chair',
     bio: 'Junior, Computer Science',
-    interests: 'Has a passion for national security.',
+    interests: 'Passionate about cybersecurity, emerging technologies, and their role in advancing national security.',
     image: greciaImg,
   },
   {
