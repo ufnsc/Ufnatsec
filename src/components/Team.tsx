@@ -9,7 +9,7 @@ import landonImg from '../../images/landon.jpg';
 import ethanImg from '../../images/headshot tie.png';
 import abigailImg from '../../images/abigail.png';
 import ariellaImg from '../../images/ariella.JPG';
-// import sophiaImg from '../../images/sophia.<file_type>';
+import sophiaImg from '../../images/sophia.jpeg';
 import eileenImg from '../../images/eileen.jpeg';
 // import darpanImg from '../../images/darpan.<file_type>';
 import landoncImg from '../../images/landonc.jpeg';
@@ -59,7 +59,7 @@ const officers = [
     name: 'Landon Coe',
     title: 'Treasurer',
     bio: 'Freshman, Computer Science & Math',
-    interests: '"Enjoys reading and brings valuable experience in banking.',
+    interests: 'Enjoys reading and brings valuable experience in banking.',
     image: landoncImg,
   },
   {
@@ -100,13 +100,13 @@ const officers = [
     interests: 'Interested in the interdisciplinary nature of national security and learning from experts across many fields.',
     image: eileenImg,
   },
-  // {
-  //   name: 'Sophia',
-  //   title: 'Advisory & Alumni Engagement Chair',
-  //   bio: 'string',
-  //   interests: 'string',
-  //   image: sophiaImg,
-  // },
+  {
+    name: 'Sophia Berland',
+    title: 'External Affairs Chair',
+    bio: 'Junior, Political Science',
+    interests: 'Passionate about foreign affairs, national security, and building connections between students and industry professionals',
+    image: sophiaImg,
+  },
   // {
   //   name: 'Darpan',
   //   title: 'Professional Development Chair',
