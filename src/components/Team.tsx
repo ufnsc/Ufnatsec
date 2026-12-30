@@ -96,7 +96,7 @@ const officers = [
   {
     name: 'Eileen Serton',
     title: 'Speaker Events Chair',
-    bio: 'Freshman, Politics, Philosophy, Economics, and Law',
+    bio: 'Freshman, Politics, Philosophy, Economics, & Law',
     interests: 'Interested in the interdisciplinary nature of national security and learning from experts across many fields.',
     image: eileenImg,
   },
